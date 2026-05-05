@@ -1,0 +1,9 @@
+# Ejecutables
+*.exe
+*.out
+*.o
+*.obj
+
+# Carpetas de compilación o temporales
+build/
+.vscode/
