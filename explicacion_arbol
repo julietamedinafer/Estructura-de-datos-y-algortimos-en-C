@@ -1,0 +1,104 @@
+//Promedio de los elementos mayores a la raiz con un solo hijo
+//Cantidad de nodos hoja pares menores a la raiz
+
+#include <stdio.h>
+#include <conio.h>
+#include <stdlib.h>
+
+typedef struct arbol{
+    int dato;
+    struct arbol *izq;
+    struct arbol *der;
+}treenode;
+
+void crear (treenode **hoja, int*);
+void insertar(treenode **hoja, int elem);
+void mostrar (treenode *hoja);
+void promediar(treenode *hoja,int raiz, int *cont1, int *suma);
+void contar_hojas(treenode *hoja, int raiz, int *cont2);
+
+int main(){
+    int raiz, cont1=0, suma=0, cont2;
+    printf("arboles\n");
+    treenode* arbol=NULL;
+    crear (&arbol, &raiz);
+    printf("**************\n");
+    printf("mostrar arbol\n");
+    printf("***************\n");
+    mostrar(arbol);
+    promediar(arbol, raiz, &cont1, &suma);
+    if(cont1!=0){
+        printf("\nPromedio de los elementos mayores a la raiz con un solo hijo: %d\n", suma/cont1);
+    }
+    else{
+        printf("\nNo hay elementos para promediar\n");
+    }
+    contar_hojas(arbol, raiz, &cont2);
+    printf("Cantidad de nodos hoja pares menores a la raiz: %d\n", cont2);
+    return 0;
+}
+void crear (treenode **hoja, int *raiz){
+    int numero;
+    printf ("ingrese numero\n");//52 45 100 7 48 60 120 2 84 125
+    scanf ("%d",&numero);
+    *raiz= numero; // puntero a la raiz
+    while (numero!=-1){
+        insertar(&(*hoja),numero); // &(*hoja): & permite modificar el valor de aquello a lo que apunta el puntero hoja 
+        printf ("ingrese numero\n");
+        scanf ("%d",&numero);
+    }
+}
+
+void insertar (treenode **hoja,int elem){
+    int numero=elem;
+    if (elem==-1){
+        return;
+    }
+    if (*hoja==NULL){
+        (*hoja)=(treenode*)malloc(sizeof(treenode));
+        (*hoja)->dato=elem;
+        (*hoja)->der=NULL;
+        (*hoja)->izq=NULL;
+    }
+    else{
+        if (numero>(*hoja)->dato){
+            insertar (&(*hoja)->der,elem);
+        }
+        else{
+        insertar (&(*hoja)->izq,elem);
+        }
+    }
+    return;
+}
+
+void mostrar (treenode *hoja){
+    if (hoja!=NULL){
+        mostrar(hoja->izq);
+        printf("%d ",hoja->dato);
+        mostrar(hoja->der);
+    }
+    return;
+}
+
+void promediar(treenode *hoja, int raiz, int *cont1, int *suma){
+    if(hoja!=NULL){
+        promediar(hoja->izq, raiz, cont1, suma);
+        if(((hoja->izq==NULL && hoja->der!=NULL) || (hoja->izq!=NULL && hoja->der==NULL)) && hoja->dato>raiz){
+            *cont1=*cont1+1;
+            *suma+= hoja->dato;
+        }
+        promediar(hoja->der, raiz, cont1, suma);
+    }
+}
+
+void contar_hojas(treenode *hoja, int raiz, int *cont2){
+    if(hoja!=NULL){
+        contar_hojas(hoja->izq, raiz, cont2);
+        if(hoja->izq==NULL && hoja->der==NULL && hoja->dato<raiz){
+            if(hoja->dato%2==0){
+            *cont2=*cont2+1;   
+            }
+        }
+        contar_hojas(hoja->der, raiz, cont2);
+    }
+}
